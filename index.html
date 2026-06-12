@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>염지유 | 자기소개</title>
+    <style>
+        :root {
+            --wall-color: #242629;
+            --desk-wood: #1e1e24;
+            --led-warm: rgba(255, 209, 133, 0.08);
+            /* 요청하신 색상 코드 #BDBDBD로 정확하게 고정 */
+            --shelf-color: #BDBDBD; 
+            --text-light: #e3e6eb;
+            --text-muted: #4a4a4a;
+            --text-shelf-dark: #111111; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--wall-color);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow-x: hidden;
+            
+            background: 
+                radial-gradient(circle at 85% 15%, var(--led-warm) 0%, transparent 60%),
+                linear-gradient(180deg, #1e2022 0%, #161719 100%);
+        }
+
+        .room-viewport {
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .wall-shelf {
+            background: var(--shelf-color);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 
+                inset 0 2px 4px rgba(255,255,255,0.4),
+                0 15px 35px rgba(0, 0, 0, 0.35);
+            border: 1px solid #9e9e9e;
+            color: var(--text-shelf-dark);
+        }
+
+        .student-name {
+            font-size: 1.6rem;
+            font-weight: 850;
+            letter-spacing: -0.03em;
+            margin-bottom: 20px;
+            color: var(--text-shelf-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .student-name::after {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #1c7ed6;
+            border-radius: 50%;
+        }
+
+        .profile-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .profile-row {
+            display: grid;
+            grid-template-columns: 90px 1fr;
+            align-items: center;
+            border-bottom: 1px solid #9e9e9e;
+            padding-bottom: 8px;
+        }
+
+        .profile-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .val {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #111111;
+        }
+
+        .insta-link {
+            color: #1c7ed6;
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.2s;
+        }
+
+        .insta-link:hover {
+            color: #11538c;
+            text-decoration: underline;
+        }
+
+        .desk-tablet {
+            background: #0b0c0e;
+            border-radius: 28px;
+            padding: 14px;
+            border: 1px solid #2d3139;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .tablet-screen {
+            background: #141619;
+            border-radius: 18px;
+            padding: 24px 16px;
+            text-align: center;
+        }
+
+        .game-guide {
+            font-size: 0.75rem;
+            color: #7a828e;
+            margin-bottom: 22px;
+        }
+
+        .card-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: #1c1e22;
+            border: 1px solid #2d3139;
+            border-radius: 12px;
+            min-height: 105px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.08s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.08s;
+        }
+
+        .card.wave {
+            transform: scale(1.1) translateY(-5px);
+            border-color: #4dabf7;
+            background: #25282e;
+        }
+
+        .fruits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px;
+            justify-items: center;
+            align-items: center;
+        }
+
+        .fruits-grid.single { grid-template-columns: 1fr; font-size: 1.8rem; }
+        .fruits-grid.multiple { font-size: 1.2rem; }
+
+        .bell-trigger {
+            width: 66px;
+            height: 66px;
+            background: #f1f3f5;
+            color: #121212;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.6rem;
+            cursor: pointer;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 6px 0 #ced4da, 0 12px 24px rgba(0,0,0,0.35);
+            transition: all 0.08s ease;
+        }
+
+        .bell-trigger:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #ced4da, 0 4px 12px rgba(0,0,0,0.35);
+        }
+
+        .toast-feedback {
+            margin-top: 20px;
+            height: 24px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #7a828e;
+        }
+
+        @media (max-width: 480px) {
+            .room-viewport { gap: 18px; }
+            .wall-shelf { padding: 20px; }
+            .card { min-height: 90px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="room-viewport">
+        <div class="wall-shelf">
+            <h1 class="student-name">염지유</h1>
+            
+            <div class="profile-list">
+                <div class="profile-row">
+                    <span class="label">Interest</span>
+                    <span class="val">언어</span>
+                </div>
+                <div class="profile-row">
+                    <span class="label">Likes</span>
+                    <span class="val">잠자기, 육회, 연어</span>
+                </div>
+                <div class="profile-row">
+                    <span class="label">Strength</span>
+                    <span class="val">할리갈리</span>
+                </div>
+                <div class="profile-row">
+                    <span class="label">Atmosphere</span>
+                    <span class="val">차분함, 계획적</span>
+                </div>
+                <div class="profile-row">
+                    <span class="label">Motto</span>
+                    <span class="val">얇고 길게 살자</span>
+                </div>
+                <div class="profile-row">
+                    <span class="label">Instagram</span>
+                    <span class="val">
+                        <a href="https://www.instagram.com/y9lxzu" target="_blank" class="insta-link">@y9lxzu</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="desk-tablet">
+            <div class="tablet-screen">
+                <p class="game-guide">한 과일의 총합이 5개일 때 빠르게 탭하세요</p>
+                
+                <div class="card-row">
+                    <div class="card" id="card-1"><div class="fruits-grid" id="c1"></div></div>
+                    <div class="card" id="card-2"><div class="fruits-grid" id="c2"></div></div>
+                    <div class="card" id="card-3"><div class="fruits-grid" id="c3"></div></div>
+                    <div class="card" id="card-4"><div class="fruits-grid" id="c4"></div></div>
+                </div>
+
+                <button class="bell-trigger" onclick="pressBell()">🔔</button>
+                <p class="toast-feedback" id="feedback">조회 중</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const fruitIcons = ['🍐', '🍒', '🍓', '🍇', '🍑', '🍌'];
+        let activeBoard = [{fruit:'', count:0}, {fruit:'', count:0}, {fruit:'', count:0}, {fruit:'', count:0}];
+        
+        let currentTargetIndex = 0;
+
+        function flipSingleCard() {
+            const forceFive = Math.random() < 0.15;
+            
+            let nextFruit = '';
+            let nextCount = 0;
+
+            if (forceFive) {
+                const targetFruit = fruitIcons[Math.floor(Math.random() * fruitIcons.length)];
+                
+                let currentSumOfTarget = 0;
+                for (let i = 0; i < 4; i++) {
+                    if (i !== currentTargetIndex && activeBoard[i].fruit === targetFruit) {
+                        currentSumOfTarget += activeBoard[i].count;
+                    }
+                }
+
+                let needed = 5 - currentSumOfTarget;
+
+                if (needed >= 1 && needed <= 4) {
+                    nextFruit = targetFruit;
+                    nextCount = needed;
+                } else {
+                    nextFruit = targetFruit;
+                    nextCount = Math.floor(Math.random() * 3) + 1;
+                }
+            } else {
+                nextFruit = fruitIcons[Math.floor(Math.random() * fruitIcons.length)];
+                nextCount = Math.floor(Math.random() * 3) + 1;
+
+                let temporaryCounts = {};
+                for (let i = 0; i < 4; i++) {
+                    let f = (i === currentTargetIndex) ? nextFruit : activeBoard[i].fruit;
+                    let c = (i === currentTargetIndex) ? nextCount : activeBoard[i].count;
+                    if (f) temporaryCounts[f] = (temporaryCounts[f] || 0) + c;
+                }
+                
+                if (Object.values(temporaryCounts).includes(5)) {
+                    nextCount = (nextCount % 3) + 1; 
+                }
+            }
+
+            activeBoard[currentTargetIndex] = { fruit: nextFruit, count: nextCount };
+
+            const cardElement = document.getElementById(`card-${currentTargetIndex + 1}`);
+            const container = document.getElementById(`c${currentTargetIndex + 1}`);
+
+            container.innerHTML = '';
+            container.className = nextCount === 1 ? "fruits-grid single" : "fruits-grid multiple";
+
+            for (let j = 0; j < nextCount; j++) {
+                const block = document.createElement('span');
+                block.textContent = nextFruit;
+                container.appendChild(block);
+            }
+
+            cardElement.classList.add('wave');
+            setTimeout(() => {
+                cardElement.classList.remove('wave');
+            }, 120);
+
+            currentTargetIndex = (currentTargetIndex + 1) % 4;
+        }
+
+        function pressBell() {
+            const info = document.getElementById('feedback');
+            const map = {};
+            
+            activeBoard.forEach(slot => {
+                if(slot.fruit) map[slot.fruit] = (map[slot.fruit] || 0) + slot.count;
+            });
+
+            if (Object.values(map).includes(5)) {
+                info.textContent = "야르~ 🔔";
+                info.style.color = "#ffffff";
+            } else {
+                info.textContent = "응 아니야";
+                info.style.color = "#fa5252";
+            }
+
+            setTimeout(() => {
+                info.textContent = "조회 중";
+                info.style.color = "#7a828e";
+            }, 1000);
+        }
+
+        for(let i = 0; i < 4; i++) {
+            activeBoard[i] = { 
+                fruit: fruitIcons[Math.floor(Math.random() * fruitIcons.length)], 
+                count: Math.floor(Math.random() * 3) + 1 
+            };
+            const container = document.getElementById(`c${i + 1}`);
+            container.className = activeBoard[i].count === 1 ? "fruits-grid single" : "fruits-grid multiple";
+            for (let j = 0; j < activeBoard[i].count; j++) {
+                const block = document.createElement('span');
+                block.textContent = activeBoard[i].fruit;
+                container.appendChild(block);
+            }
+        }
+
+        setInterval(flipSingleCard, 750);
+    </script>
+</body>
+</html>
